@@ -15,17 +15,16 @@
     atlasEagles: "../assets/images/eagle-atlas.png",   // full-size eagle frames used for the fall/revive animation
     scale: { min: .65, max: 1.3, refHeight: 210 },   // flyer size follows the header height
     maxSpeed: 150,                         // px/s while patrolling
-    followSpeed: 460,                      // px/s top speed when chasing the cursor
     dash: 240, hover: 36, climb: 70,       // px/s thresholds that drive the state machine
     frameMs: { flap: 110, dash: 110, glide: 180, brake: 150, gandalfFlap: 100, gandalfGlide: 140 },
     mobileCount: 3,                        // flyers shown on narrow screens (< 560px)
     /* path = [freqX, freqY, phaseX, phaseY, ampX, ampY, centreY] -> figure-eight patrol (freq in Hz, amp/centre as header fractions) */
     flock: [
-      { type: "golden",  scale: 1.10, follow: true,  offset: [0, 0],   path: [.045, .090, 0.0, 0.0, .44, .26, .48] },
-      { type: "gandalf", scale: 1.00, follow: true,  offset: [78, -30], path: [.036, .072, 2.1, 1.0, .40, .24, .50] },
-      { type: "harpy",   scale: .85,  follow: false,                    path: [.052, .104, 4.0, 2.3, .46, .22, .42] },
-      { type: "golden", scale: .45,  follow: false,                    path: [.030, .060, 5.2, 0.6, .42, .20, .62] },
-      { type: "dragon",  scale: 1.00, follow: true,  offset: [-96, 34],  path: [.034, .068, 3.3, 1.7, .42, .22, .44] }   // replaces the 2nd repeated golden eagle
+      { type: "golden",  scale: 1.10, clickable: true,  path: [.045, .090, 0.0, 0.0, .66, .26, .48] },
+      { type: "gandalf", scale: 1.00, clickable: true,  path: [.036, .072, 2.1, 1.0, .62, .24, .50] },
+      { type: "harpy",   scale: .85,  path: [.052, .104, 4.0, 2.3, .68, .22, .42] },
+      { type: "golden", scale: .45,   path: [.030, .060, 5.2, 0.6, .64, .20, .62] },
+      { type: "dragon",  scale: 1.40, clickable: true,  path: [.034, .068, 3.3, 1.7, .62, .22, .44] }   // replaces the 2nd repeated golden eagle
     ]
   };
 
@@ -69,18 +68,9 @@
     S = Math.max(CONFIG.scale.min, Math.min(CONFIG.scale.max, H / CONFIG.scale.refHeight));
   }
 
-  /* ================= cursor (inside the header only) ================= */
-  let cursor = null, cursorTimer = 0;
-  band.addEventListener("pointermove", e => {
-    const r = band.getBoundingClientRect(); cursor = { x: e.clientX - r.left, y: e.clientY - r.top };
-    clearTimeout(cursorTimer); if (e.pointerType === "touch") cursorTimer = setTimeout(() => cursor = null, 2500);
-  }, { passive: true });
-  band.addEventListener("pointerleave", () => { cursor = null; });
-  band.addEventListener("pointercancel", () => { cursor = null; });
-
   /* ---- click / tap on a flyer (the canvas itself ignores pointer events, so hit-test by position) ---- */
   function flyerAt(px, py) {
-    const list = flyers.filter(f => !f.hidden && !f.away && framesOf(f)[f.frame]).sort((a, b) => b.scale - a.scale);
+    const list = flyers.filter(f => f.clickable && !f.hidden && !f.away && framesOf(f)[f.frame]);
     for (const f of list) {                                 // largest = drawn last = topmost, so test it first
       const fr = framesOf(f)[f.frame], s = S * f.scale * (ATLAS[f.type].k || 1), pad = 8;
       const l = f.dir === 1 ? f.x - fr[4] * s : f.x - (fr[2] - fr[4]) * s, r = l + fr[2] * s;
@@ -136,21 +126,17 @@
   }
 
   function step(f, dt, now, t) {
-    const off = f.offset || [0, 0];
-    f.following = !!(f.follow && cursor);
-    let tx, ty;
-    if (f.following) { tx = cursor.x + off[0] * S; ty = cursor.y + off[1] * S; }
-    else { const q = patrol(f, f.t0 + t); tx = q.x; ty = q.y; }
+    f.following = false;
+    const q = patrol(f, f.t0 + t), tx = q.x, ty = q.y;
     const dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy) || 1;
-    const vmax = f.following ? CONFIG.followSpeed : CONFIG.maxSpeed * (.6 + .4 * f.scale);
-    const want = Math.min(vmax, d * (f.following ? 3.2 : 2.2));
-    const resp = f.following ? 4.5 : 2.4, k = 1 - Math.exp(-dt * resp);
+    const vmax = CONFIG.maxSpeed * (.6 + .4 * f.scale);
+    const want = Math.min(vmax, d * 2.2);
+    const k = 1 - Math.exp(-dt * 2.4);
     f.vx += (dx / d * want - f.vx) * k; f.vy += (dy / d * want - f.vy) * k;
     f.x += f.vx * dt; f.y += f.vy * dt;
     f.y = Math.max(H * .06, Math.min(H * .94, f.y));
     f.speed = Math.hypot(f.vx, f.vy);
     if (Math.abs(f.vx) > 22) f.dir = f.vx > 0 ? 1 : -1;       // keep facing when hovering
-    else if (f.following) f.dir = (cursor.x >= f.x) ? 1 : -1;
 
     const next = chooseState(f, now);
     if (next !== f.state && (next === "brake" || now - f.stateAt > 220)) { f.state = next; f.stateAt = now; f.frame = 0; f.frameAt = now; }
