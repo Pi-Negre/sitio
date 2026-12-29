@@ -19,7 +19,7 @@ a:focus-visible,select:focus-visible{outline:3px solid var(--stamp);outline-offs
 .band>*:not(.lang-switcher){animation:fade-up .9s cubic-bezier(.2,.8,.2,1) both}
 .band h1{animation-delay:.1s!important}.band .rings{animation-delay:.25s!important}.band .sub{animation-delay:.4s!important}
 @keyframes fade-up{from{opacity:0;translate:0 24px}}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.76rem, 5.6vw, 2.88rem);letter-spacing:-.02em;line-height:1.1}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.936rem, 6.16vw, 3.168rem);letter-spacing:-.02em;line-height:1.1}
 .rings{display:block;width:60px;height:30px;margin:18px auto 14px;stroke-width:2.2}
 .sub{max-width:44ch;margin:0 auto;opacity:.92;font-size:1.08rem}*/
 
@@ -70,7 +70,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.76rem, 5.6vw, 2.
 h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.584rem, 5.04vw, 2.592rem);
+  font-size: clamp(1.7424rem, 5.544vw, 2.8512rem);
   letter-spacing: -.02em;
   line-height: 1.1;
 }
@@ -87,7 +87,7 @@ h1 {
   max-width: 44ch;
   margin: 0 auto;
   opacity: .92;
-  font-size: .864rem;
+  font-size: .9504rem;
 }
 
 /* Game cards */
@@ -103,7 +103,7 @@ animation:fade-up .9s calc(.5s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) both}
 .icon svg{width:38px;height:38px;overflow:visible}
 .game-card:hover .icon{background:var(--accent);color:#fff;transform:scale(1.1) rotate(-6deg)}
 .g-lidl:hover .icon{color:var(--sun)}
-.game-card h3{font-family:var(--display);font-weight:600;font-size:1.04rem;line-height:1.25;margin-bottom:10px}
+.game-card h3{font-family:var(--display);font-weight:600;font-size:1.144rem;line-height:1.25;margin-bottom:10px}
 .game-card p{color:var(--muted);flex:1;max-width:30ch}
 .play{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-weight:600;color:var(--accent)}
 .play svg{width:18px;height:18px;transition:transform .3s}
@@ -125,4 +125,4 @@ animation:fade-up .9s calc(.5s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) both}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-body { font-size: .8rem; }
+body { font-size: .88rem; }

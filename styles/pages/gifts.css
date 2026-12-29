@@ -24,7 +24,7 @@ body {
     max-width: 650px;
     margin: 0 auto 55px;
     text-align: center;
-    font-size: clamp(.8rem, 2.4vw, .96rem);
+    font-size: clamp(.88rem, 2.64vw, 1.056rem);
     text-wrap: balance;
 }
 
@@ -32,18 +32,18 @@ body {
 .bank-section h2 {
     color: var(--moss);
     font-family: var(--font-display);
-    font-size: clamp(1.36rem, 3.6vw, 1.92rem);
+    font-size: clamp(1.496rem, 3.96vw, 2.112rem);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
 }
 
-.gift-banner h1 { font-size: 1.44rem; }
+.gift-banner h1 { font-size: 1.584rem; }
 
 .gift-intro p,
 .gift-caption p {
     color: var(--muted);
-    font-size: .8rem;
+    font-size: .88rem;
     line-height: 1.65;
 }
 
@@ -85,7 +85,7 @@ body {
 .gift-caption h3 {
     color: var(--moss);
     font-family: var(--font-display);
-    font-size: clamp(1.04rem, 2.4vw, 1.36rem);
+    font-size: clamp(1.144rem, 2.64vw, 1.496rem);
     font-weight: 600;
     line-height: 1.25;
     margin-bottom: 0.6rem;
@@ -112,7 +112,7 @@ body {
 
 .bank-section > p {
     color: var(--muted);
-    font-size: .8rem;
+    font-size: .88rem;
     line-height: 1.65;
 }
 
@@ -127,7 +127,7 @@ body {
 
 .bank-details p {
     color: var(--ink);
-    font-size: .8rem;
+    font-size: .88rem;
     line-height: 1.65;
     margin: 15px 0;
     overflow-wrap: anywhere;
@@ -146,7 +146,7 @@ body {
     background: #f8f6ef;
     color: var(--moss);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: clamp(.72rem, 2.8vw, .84rem);
+    font-size: clamp(.792rem, 3.08vw, .924rem);
     font-weight: 600;
     letter-spacing: 0.045em;
 }
@@ -171,7 +171,7 @@ body {
 
 .thank-you {
     font-family: var(--font-display);
-    font-size: .88rem;
+    font-size: .968rem;
     font-style: italic;
     margin-top: 30px;
 }
@@ -179,7 +179,7 @@ body {
 .signature {
     font-family: var(--font-display);
     color: var(--moss);
-    font-size: .88rem;
+    font-size: .968rem;
     margin-top: 25px;
     line-height: 1.8;
 }
@@ -210,7 +210,7 @@ body {
     }
 
     .gift-caption h3 {
-        font-size: 1.04rem;
+        font-size: 1.144rem;
     }
 
     .bank-section {
