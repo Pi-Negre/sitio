@@ -360,9 +360,10 @@ body { background: #faf8f3; }
 .subpage-nav {
     position: relative;
     inset: auto;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 3px 14px rgba(42, 47, 35, .05);
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    backdrop-filter: none;
 }
 .home-nav.subpage-nav .home-brand,
 .home-nav.subpage-nav .nav-wide a,
@@ -470,19 +471,80 @@ body { background: #faf8f3; }
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 4px;
-        border: 1px solid rgba(255,255,255,.22);
-        background: rgba(29, 34, 32, .97);
-        box-shadow: 0 16px 38px rgba(0,0,0,.24);
-        backdrop-filter: blur(12px);
+        overflow-y: auto;
+        padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+        border-left: 1px solid rgba(42,47,35,.12);
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: -16px 0 48px rgba(0,0,0,.18);
+        opacity: 0;
+        transform: translateX(105%);
+        overscroll-behavior: contain;
     }
+    .home-nav .mobile-nav[open] .nav-links {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    .home-nav .mobile-menu-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 119;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: rgba(20,25,24,.38);
+        opacity: 0;
+        touch-action: manipulation;
+    }
+    .home-nav .mobile-nav[open] .mobile-menu-backdrop {
+        opacity: 1;
+    }
+    .mobile-menu-heading {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+    }
+    .mobile-menu-brand {
+        color: var(--moss);
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+    .mobile-menu-close {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        place-items: center;
+        padding: 0 0 3px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: transparent;
+        color: var(--ink);
+        font: 400 1.75rem/1 var(--font-body);
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    .mobile-menu-close:hover,
+    .mobile-menu-close:focus-visible { background: #fff; }
     .home-nav .nav-links a {
         display: flex;
         min-height: 48px;
         align-items: center;
-        padding: 5.5px 14px;
-        border-bottom: 1px solid rgba(255,255,255,.12);
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
         font-size: .88rem;
+        font-weight: 500;
         line-height: 1.35;
         touch-action: manipulation;
     }
