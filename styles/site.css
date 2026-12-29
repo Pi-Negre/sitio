@@ -4,7 +4,7 @@
 :root {
     --ink: #2a2f23;
     --moss: #2f4a2c;
-    --leaf: #4a6a2f;
+    --leaf: #526d47;
     --wheat: #d9a441;
     --straw: #f3e7c4;
     --barn: #a8452f;
@@ -85,18 +85,27 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
     color: #fff;
     padding: 13px 32px;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: 5px;
     margin-top: 24px;
     border: none;
     cursor: pointer;
     font: inherit;
     font-weight: 600;
-    transition: background-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+    transition: background-color 0.25s, color 0.25s;
 }
-.btn:hover { background-color: var(--barn); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(42, 47, 35, 0.25); }
+.btn:hover { background-color: var(--leaf);}
 .btn[disabled] { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
-.hero .btn { background-color: var(--paper); color: var(--moss); }
-.hero .btn:hover { background-color: var(--barn); color: #fff; }
+.hero .btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .85);
+    margin-top: 32px;
+}
+.hero .btn:hover {
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    border-color: #fff;
+}
 
 /* ---------- Navigation ---------- */
 .navbar {
@@ -175,6 +184,28 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(74, 90, 40, 0.16); border-top-color: var(--wheat); }
 .card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-bottom: 8px; color: var(--moss); }
 .card p { margin-left: 0; }
+.card .map-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.map-link, .map-link:visited {
+    position: relative;
+    color: var(--moss);
+    font-size: .88rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.map-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+.map-link:hover::after, .map-link:focus-visible::after { transform: scaleX(1); }
 
 /* ---------- RSVP form ---------- */
 .rsvp-form { max-width: 520px; margin: 32px auto 0; display: flex; flex-direction: column; gap: 14px; text-align: left; }
