@@ -16,6 +16,8 @@ button{font:inherit;color:inherit}
 
 .shell{max-width:760px;margin:0 auto;padding:30px 14px 5px;position:relative}
 .shell > .lang-switcher{position:fixed;top:14px;right:14px;z-index:1000}
+.shell > .lang-switcher select{border-color:var(--ink);color:var(--ink);background-color:rgba(255,255,255,.86);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231f2933' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.shell > .lang-switcher select:hover,.shell > .lang-switcher select:focus-visible{border-color:var(--ink);color:var(--ink);background-color:#fff}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(1.584rem, 6.336vw, 2.1384rem);letter-spacing:-.02em;line-height:1.1;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
 .sub{color:var(--muted);margin:8px auto 20px;max-width:34ch;animation:up .8s .12s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;translate:0 20px}}
@@ -102,7 +104,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:360/500}
 @media(pointer:coarse){.pad{display:flex}.kbd{display:none}}
 @media(pointer:fine){.touch{display:none}}
 @media(max-width:520px){
-  .shell{padding:29px 10px 5px}
+  .shell{padding:64px 10px 5px}
   .panel{padding:9px 12px 10px}
   .hud{gap:6px;flex-wrap:wrap;font-size:.624rem}
   .board{padding-inline:8px}

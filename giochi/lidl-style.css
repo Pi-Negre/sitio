@@ -6,7 +6,7 @@ body{font-family:var(--font);color:var(--ink);background:var(--bg);text-align:ce
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* Header band */
-.band{position:relative;background:var(--blue);color:#fff;padding:27px 20px 46px;border-bottom:8px solid var(--yellow)}
+.band{position:relative;background:var(--blue);color:#fff;padding:27px 20px 85px;border-bottom:8px solid var(--yellow)}
 .band h1{font-weight:700;font-size:clamp(1.4256rem, 4.752vw, 2.1384rem);letter-spacing:-.02em;line-height:1.1}
 .band p{margin:10px auto 0;max-width:46ch;opacity:.9;line-height:1.5}
 
@@ -123,7 +123,7 @@ font-weight:700;font-size:1.188rem;line-height:1.1;transform:rotate(12deg);box-s
 /* Confetti in the three brand colours */
 .fx{position:fixed;z-index:50;pointer-events:none;width:9px;height:14px;border-radius:2px;animation:pop 1s ease-out forwards}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 80px)) rotate(var(--rot));opacity:0}}
-@media(max-width:520px){.quiz-container{margin-left:12px;margin-right:12px;padding:10px 14px 13px}.row{grid-template-columns:105px 1fr 38px}.band{padding-bottom:42px}}
+@media(max-width:520px){.quiz-container{margin-left:12px;margin-right:12px;padding:10px 14px 13px}.row{grid-template-columns:105px 1fr 38px}.band{padding-top:64px;padding-bottom:85px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 
 body { font-size: .88rem; }

@@ -8,28 +8,13 @@ body.leaving{opacity:0;transform:translateY(-10px)}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 a:focus-visible,select:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
 
-/* Header band with two slowly drifting light blobs */
-/*.band{position:relative;overflow:hidden;color:#fff;padding:64px 20px 110px;background:linear-gradient(160deg,#2b64ab 0%,var(--sea) 55%,#173d6e 100%)}
-.band::before,.band::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);opacity:.35;pointer-events:none}
-.band::before{width:340px;height:340px;background:#5b9be0;top:-120px;left:-80px;animation:blob1 14s ease-in-out infinite alternate}
-.band::after{width:300px;height:300px;background:var(--stamp);bottom:-170px;right:-60px;opacity:.28;animation:blob2 17s ease-in-out infinite alternate}
-@keyframes blob1{to{transform:translate(160px,70px)}}
-@keyframes blob2{to{transform:translate(-200px,-50px)}}
-.band>*{position:relative;z-index:1}
-.band>*:not(.lang-switcher){animation:fade-up .9s cubic-bezier(.2,.8,.2,1) both}
-.band h1{animation-delay:.1s!important}.band .rings{animation-delay:.25s!important}.band .sub{animation-delay:.4s!important}
-@keyframes fade-up{from{opacity:0;translate:0 24px}}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.936rem, 6.16vw, 3.168rem);letter-spacing:-.02em;line-height:1.1}
-.rings{display:block;width:60px;height:30px;margin:18px auto 14px;stroke-width:2.2}
-.sub{max-width:44ch;margin:0 auto;opacity:.92;font-size:1.08rem}*/
-
 /* Day and night sky header */
 .band {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  padding: 32px 20px 55px;
+  padding: 32px 20px 85px;
   background: linear-gradient(180deg, #398fd6 0%, #4ca8e8 34%, #63b8ef 68%, #7ccdf8 100%);
   transition: background 1.8s ease;
 }
@@ -121,7 +106,11 @@ animation:fade-up .9s calc(.5s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) both}
 .g-lidl:hover .icon svg{animation:roll .8s ease-in-out infinite alternate}
 @keyframes roll{to{transform:translateX(3px) rotate(4deg)}}
 
-.back-link{margin:36px 0 0px;animation:fade-up .9s 1s cubic-bezier(.2,.8,.2,1) both}
+.back-link{margin:18px 0 0px;animation:fade-up .9s 1s cubic-bezier(.2,.8,.2,1) both}
+
+@media (max-width: 600px) {
+  .band { padding-top: 64px; }
+}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
