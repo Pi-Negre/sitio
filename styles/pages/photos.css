@@ -6,7 +6,7 @@ body {
 .photos-card {
     max-width: 650px;
     margin: 55px auto 20px;
-    padding: 25px 26px 15px;
+    padding: 25px 26px 0px;
     border: 1px solid #d8dfd1;
     border-top: 4px solid var(--moss);
     border-radius: 8px;
@@ -23,10 +23,14 @@ body {
     line-height: 1.1;
 }
 
+.back-home-wrap .back-link.back-home {
+    margin: 15px 0 68px;
+}
+
 .photos-flower {
     width: 72px;
     height: 72px;
-    margin: 0 auto 22px;
+    margin: 0 auto 12px;
     background: url("../../assets/images/gelsomino.png") center / contain no-repeat;
 }
 
@@ -39,25 +43,6 @@ body {
     font-size: .88rem;
     line-height: 1.65;
     text-wrap: balance;
-}
-
-.photos-link {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin: 18px auto 0;
-    padding: 9px 13px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: #fff;
-    color: var(--moss);
-    font-family: var(--font-body);
-    font-size: .836rem;
-    font-weight: 500;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-    user-select: all;
-    -webkit-user-select: all;
 }
 
 .photos-card .btn { margin-top: 16px; }
