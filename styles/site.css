@@ -360,9 +360,10 @@ body { background: #faf8f3; }
 .subpage-nav {
     position: relative;
     inset: auto;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 3px 14px rgba(42, 47, 35, .05);
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    backdrop-filter: none;
 }
 .home-nav.subpage-nav .home-brand,
 .home-nav.subpage-nav .nav-wide a,
