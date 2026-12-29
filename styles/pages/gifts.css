@@ -179,6 +179,8 @@ body {
 }
 
 .copy-iban {
+    display: block;
+    margin: -4px auto 15px;
     background: #2f4a2c;
     color: white;
     border: none;
@@ -207,7 +209,8 @@ body {
     font-family: var(--font-display);
     color: var(--moss);
     font-size: .968rem;
-    margin-top: 25px;
+    margin-top: 15px;
+    margin-bottom: 8px;
     line-height: 1.8;
 }
 
