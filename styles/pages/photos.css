@@ -6,14 +6,14 @@ body {
 }
 
 .photos-card {
-    max-width: 700px;
+    max-width: 650px;
     margin: 55px auto 20px;
-    padding: clamp(32px, 7vw, 58px);
-    padding-bottom: 0;
+    padding: 30px 26px;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--paper);
-    box-shadow: 0 14px 40px rgba(42, 47, 35, 0.12);
+    border-top: 4px solid var(--leaf);
+    border-radius: 8px;
+    background: #fffdf6;
+    box-shadow: 0 6px 18px rgba(74, 90, 40, 0.08);
     text-align: center;
 }
 
@@ -26,27 +26,38 @@ body {
 
 .photos-intro {
     max-width: 38ch;
-    margin: 0 auto;
-    margin-top: 20px;
+    margin: 0 auto 16px;
+    margin-top: 4px;
     color: var(--muted);
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: .8rem;
     line-height: 1.65;
     text-wrap: balance;
 }
 
 .photos-link {
-    max-width: 48ch;
-    margin: 16px auto 0;
-    color: var(--muted);
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px auto 0;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--moss);
     font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: .76rem;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    user-select: all;
+    -webkit-user-select: all;
 }
 
-.photos-card .btn { margin-top: 30px; }
+.photos-card .btn { margin-top: 16px; }
 
 @media (max-width: 600px) {
-    .photos-card { margin: 35px 16px 48px; }
+    .photos-card { margin: 20px 14px 30px; padding: 20px 14px; }
+    .photos-link { margin-top: 14px; padding: 10px 12px; font-size: .74rem; }
 }
 
