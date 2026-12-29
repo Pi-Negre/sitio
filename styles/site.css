@@ -442,7 +442,7 @@ body { background: #faf8f3; }
         align-items: center;
         justify-content: center;
         padding: 0;
-        border: 1px solid rgba(255,255,255,.75);
+        border: 0;
         border-radius: 5px;
         color: #fff;
         list-style: none;
