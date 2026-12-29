@@ -4,6 +4,17 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
     const backdrop = menu.querySelector(".mobile-menu-backdrop");
     const panel = menu.querySelector(".nav-links");
 
+    const prepareOpening = () => {
+        if (menu.open) return;
+        if (panel) {
+            panel.style.opacity = "0";
+            panel.style.transform = "translateX(105%)";
+        }
+        if (backdrop) backdrop.style.opacity = "0";
+    };
+
+    summary.addEventListener("click", prepareOpening);
+
     const animateMenu = (isOpen) => {
         const animatedElements = [panel, backdrop].filter(Boolean);
         animatedElements.forEach((element) => {
@@ -11,6 +22,13 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
         });
 
         if (!isOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        if (panel) {
+            panel.style.opacity = "0";
+            panel.style.transform = "translateX(105%)";
+            panel.offsetWidth;
+        }
+        if (backdrop) backdrop.style.opacity = "0";
 
         panel?.animate(
             [
@@ -27,12 +45,12 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
 
     closeButton?.addEventListener("click", () => {
         menu.open = false;
-        summary.focus();
+        summary.focus({ preventScroll: true });
     });
 
     backdrop?.addEventListener("click", () => {
         menu.open = false;
-        summary.focus();
+        summary.focus({ preventScroll: true });
     });
 
     menu.querySelectorAll(".nav-links a").forEach((link) => {
@@ -44,13 +62,13 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
     menu.addEventListener("toggle", () => {
         document.body.classList.toggle("mobile-menu-open", menu.open);
         animateMenu(menu.open);
-        if (menu.open) closeButton?.focus();
+        if (menu.open) closeButton?.focus({ preventScroll: true });
     });
 
     menu.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && menu.open) {
             menu.open = false;
-            summary.focus();
+            summary.focus({ preventScroll: true });
             return;
         }
 
