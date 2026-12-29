@@ -43,28 +43,10 @@
             });
         })();
 
-        // Generate the wheat stalks that sway in the hero scene.
-        (function () {
-            const box = document.querySelector(".wheat"); if (!box) return;
-            const n = Math.round(innerWidth / 34); let html = "";
-            for (let i = 0; i < n; i++) {
-                const hgt = 70 + Math.random() * 90, left = (i / n) * 100 + Math.random() * 1.5;
-                html += `<svg class="stalk" viewBox="0 0 24 120" style="left:${left}%;height:${hgt}px;width:${hgt * 0.2}px;opacity:${0.75 + Math.random() * 0.25};animation-duration:${3 + Math.random() * 3}s;animation-delay:${-Math.random() * 5}s"><use href="#ear"/></svg>`;
-            }
-            box.innerHTML = html;
-        })();
-
-        // Reveal content as it enters view and add a shadow to the navbar on scroll.
+        // Add a shadow to the navbar when the page scrolls.
         (function () {
             const nav = document.querySelector(".navbar");
             const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
             addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-            if (!("IntersectionObserver" in window)) return;
-            const els = document.querySelectorAll(".container h2, .container > p, .card, .rsvp-form");
-            document.querySelectorAll(".grid").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--d", i * 0.15 + "s")));
-            const io = new IntersectionObserver((entries) => entries.forEach(en => {
-                if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-            }), { threshold: 0.15 });
-            els.forEach(el => { el.classList.add("reveal"); io.observe(el); });
         })();

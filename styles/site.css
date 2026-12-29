@@ -57,22 +57,6 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
     background: linear-gradient(180deg, rgba(20, 35, 25, 0.48), rgba(20, 35, 25, 0.08) 55%, rgba(20, 35, 25, 0.28));
 }
 
-.sun {
-    position: absolute; left: 50%; bottom: 22%;
-    width: 240px; height: 240px; margin-left: -120px; border-radius: 50%;
-    background: radial-gradient(circle, #fff6c9 0%, #ffe08a 36%, rgba(255, 224, 138, 0) 70%);
-    animation: sunrise 2.6s .2s ease-out both, glow 7s 2.8s ease-in-out infinite alternate;
-}
-
-.cloud { position: absolute; height: 52px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); filter: blur(4px); animation: float-x linear infinite; }
-.c1 { top: 14%; width: 220px; left: -260px; animation-duration: 70s; }
-.c2 { top: 28%; width: 300px; left: -340px; animation-duration: 105s; animation-delay: -45s; }
-
-.hills { position: absolute; left: 0; bottom: 0; width: 100%; height: min(36vh, 330px); }
-
-.wheat { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; }
-.stalk { position: absolute; bottom: -6px; transform-origin: 50% 100%; animation: sway ease-in-out infinite alternate; }
-
 .hero-content { position: relative; z-index: 2; }
 .hero-content > * { animation: fade-up 1s cubic-bezier(.2, .8, .2, 1) both; }
 .hero-content h1 { animation-delay: .15s; }
@@ -92,10 +76,6 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .hero-content .date { font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 3.5vw, 1.8rem); letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(20, 35, 15, 0.4); }
 .hero-content .location { font-size: clamp(1rem, 3vw, 1.2rem); letter-spacing: 0.08em; margin-top: 10px; text-shadow: 0 1px 10px rgba(20, 35, 15, 0.4); }
 
-@keyframes sunrise { from { translate: 0 90px; opacity: 0; } }
-@keyframes glow { to { scale: 1.14; opacity: .85; } }
-@keyframes float-x { to { translate: calc(100vw + 600px) 0; } }
-@keyframes sway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes fade-up { from { opacity: 0; translate: 0 26px; } }
 
 /* ---------- Buttons ---------- */
@@ -171,12 +151,10 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 
 .container h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.4rem); letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 14px; color: var(--moss); }
 
-/* a single ear of wheat between two thin lines */
-/* A jasmine flower between two thin lines. */
+/* Jasmine flower divider beneath section headings. */
+/* Jasmine flower divider beneath section headings. */
 .container h2::after {
     content: ""; display: block; width: 120px; height: 30px; margin: 14px auto 0;
-    /*background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M4 15H48M72 15H116' stroke='%23cdb98a' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M60 29V12' stroke='%234a6a2f' stroke-width='1.8' stroke-linecap='round'/%3E%3Cg fill='%23d9a441'%3E%3Cellipse cx='55.5' cy='21' rx='2.6' ry='4.6' transform='rotate(-30 55.5 21)'/%3E%3Cellipse cx='64.5' cy='21' rx='2.6' ry='4.6' transform='rotate(30 64.5 21)'/%3E%3Cellipse cx='55.5' cy='13' rx='2.6' ry='4.6' transform='rotate(-30 55.5 13)'/%3E%3Cellipse cx='64.5' cy='13' rx='2.6' ry='4.6' transform='rotate(30 64.5 13)'/%3E%3Cellipse cx='60' cy='6' rx='2.6' ry='4.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;*/
-    /*background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M4 15H45M75 15H116' stroke='%23cdb98a' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(60 15) scale(.26) translate(-50 -50)'%3E%3Cg fill='%23406f3b' stroke='%232d4f2b' stroke-width='1.2'%3E%3Cpath d='M50 50 C36 38 36 16 50 2 C64 16 64 38 50 50Z' transform='rotate(36 50 50)'/%3E%3Cpath d='M50 50 C36 38 36 16 50 2 C64 16 64 38 50 50Z' transform='rotate(180 50 50)'/%3E%3Cpath d='M50 50 C36 38 36 16 50 2 C64 16 64 38 50 50Z' transform='rotate(324 50 50)'/%3E%3C/g%3E%3Cg stroke='%2388ad76' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M50 46 L50 9' transform='rotate(36 50 50)'/%3E%3Cpath d='M50 46 L50 9' transform='rotate(180 50 50)'/%3E%3Cpath d='M50 46 L50 9' transform='rotate(324 50 50)'/%3E%3C/g%3E%3Cg fill='%23fffdf6' stroke='%23d8c9a9' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M50 50 C44 40 40 24 46 12 C50 5 59 8 60 15 C61 27 56 42 50 50Z'/%3E%3Cpath d='M50 50 C44 40 40 24 46 12 C50 5 59 8 60 15 C61 27 56 42 50 50Z' transform='rotate(72 50 50)'/%3E%3Cpath d='M50 50 C44 40 40 24 46 12 C50 5 59 8 60 15 C61 27 56 42 50 50Z' transform='rotate(144 50 50)'/%3E%3Cpath d='M50 50 C44 40 40 24 46 12 C50 5 59 8 60 15 C61 27 56 42 50 50Z' transform='rotate(216 50 50)'/%3E%3Cpath d='M50 50 C44 40 40 24 46 12 C50 5 59 8 60 15 C61 27 56 42 50 50Z' transform='rotate(288 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='5' fill='%23dce3a0'/%3E%3Ccircle cx='50' cy='50' r='2.5' fill='%23b9c66e'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;*/
     background: url("../assets/images/gelsomino.png") center / contain no-repeat;
 }
 
@@ -197,12 +175,6 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(74, 90, 40, 0.16); border-top-color: var(--wheat); }
 .card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin-bottom: 8px; color: var(--moss); }
 .card p { margin-left: 0; }
-
-/* ---------- Scroll reveal (only when JS is on) ---------- */
-.js .reveal { opacity: 0; translate: 0 30px; }
-.js .reveal.in { opacity: 1; translate: none; }
-.js .reveal { transition: opacity .9s ease, translate .9s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0s); }
-.js .card.reveal { transition: opacity .9s ease, translate .9s cubic-bezier(.2, .8, .2, 1), transform .3s, box-shadow .3s, border-color .3s; transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s; }
 
 /* ---------- RSVP form ---------- */
 .rsvp-form { max-width: 520px; margin: 32px auto 0; display: flex; flex-direction: column; gap: 14px; text-align: left; }
@@ -287,5 +259,4 @@ footer.footer-landscape::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; translate: none; }
 }
