@@ -1,8 +1,6 @@
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 0, rgba(217, 164, 65, 0.12), transparent 36rem),
-        var(--paper);
+    background: #faf8f3;
 }
 
 .gift-flower {
@@ -38,7 +36,11 @@ body {
     line-height: 1.2;
 }
 
-.gift-banner h1 { font-size: 1.584rem; }
+.gift-banner h1 {
+    font-family: var(--font-display);
+    font-size: 1.584rem;
+    font-weight: 500;
+}
 
 .gift-intro p,
 .gift-caption p {
@@ -104,10 +106,10 @@ body {
     text-align: center;
     padding: 15px 26px;
     background: #fffdf6;
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--leaf);
+    border: 1px solid #d8dfd1;
+    border-top: 4px solid var(--moss);
     border-radius: 8px;
-    box-shadow: 0 6px 18px rgba(74, 90, 40, 0.08);
+    box-shadow: 0 6px 18px rgba(47, 74, 44, 0.08);
 }
 
 .bank-section > p {

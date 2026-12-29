@@ -1,19 +1,17 @@
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 0, rgba(217, 164, 65, 0.12), transparent 36rem),
-        var(--paper);
+    background: #faf8f3;
 }
 
 .photos-card {
     max-width: 650px;
     margin: 55px auto 20px;
     padding: 15px 26px;
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--leaf);
+    border: 1px solid #d8dfd1;
+    border-top: 4px solid var(--moss);
     border-radius: 8px;
     background: #fffdf6;
-    box-shadow: 0 6px 18px rgba(74, 90, 40, 0.08);
+    box-shadow: 0 6px 18px rgba(47, 74, 44, 0.08);
     text-align: center;
 }
 
