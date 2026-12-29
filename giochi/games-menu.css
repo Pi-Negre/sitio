@@ -29,7 +29,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.936rem, 6.16vw, 
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  padding: 64px 20px 110px;
+  padding: 32px 20px 55px;
   background: linear-gradient(180deg, #398fd6 0%, #4ca8e8 34%, #63b8ef 68%, #7ccdf8 100%);
   transition: background 1.8s ease;
 }
@@ -93,7 +93,7 @@ h1 {
 /* Game cards */
 .game-menu{max-width:1000px;margin:-60px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;position:relative;z-index:2}
 .game-card{--accent:var(--sea);--tint:var(--mist);--ic:var(--sea);position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);
-background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:34px 26px 26px;overflow:hidden;
+background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:17px 26px 13px;overflow:hidden;
 box-shadow:0 10px 26px rgba(20,35,58,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
 animation:fade-up .9s calc(.5s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) both}
 .game-card:hover,.game-card:focus-visible{transform:translateY(-8px);box-shadow:0 22px 40px rgba(20,35,58,.16)}

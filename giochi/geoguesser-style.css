@@ -18,7 +18,7 @@ body {
     background-attachment: fixed;
     color: var(--ink);
     margin: 0;
-    padding: 20px 14px 40px;
+    padding: 10px 14px 20px;
     text-align: center;
     min-height: 100vh;
 }
@@ -29,7 +29,7 @@ body {
     max-width: 880px;
     margin: 10px auto;
     background: var(--paper);
-    padding: 72px 28px 32px;
+    padding: 36px 28px 16px;
     border: 12px solid transparent;
     border-image: repeating-linear-gradient(135deg,
         var(--stamp) 0 16px, #fff 16px 32px, var(--sea) 32px 48px, #fff 48px 64px) 12;
@@ -53,7 +53,7 @@ h1 {
     line-height: 1.5;
 }
 
-.name-screen { padding: 34px 10px 20px; }
+.name-screen { padding: 17px 10px 10px; }
 .name-screen p { font-size: .968rem; margin-bottom: 18px; }
 
 .input-name {
@@ -104,7 +104,7 @@ h1 {
     max-height: 360px;
     object-fit: cover;
     background: #fff;
-    padding: 10px 10px 34px;
+    padding: 5px 10px 17px;
     border: 1px solid #e3e0d8;
     box-shadow: 0 8px 22px rgba(20, 35, 58, 0.22);
     transform: rotate(-1.5deg);
@@ -141,7 +141,7 @@ h1 {
 .result-box {
     display: none;
     margin-top: 26px;
-    padding: 22px 24px;
+    padding: 11px 24px;
     background: var(--mist);
     border-left: 6px solid var(--stamp);
     text-align: left;
@@ -206,7 +206,7 @@ h1 {
 }
 
 @media (max-width: 520px) {
-    .game-container { padding: 62px 14px 24px; border-width: 9px; }
+    .game-container { padding: 31px 14px 12px; border-width: 9px; }
     #map, .wedding-photo { max-height: 280px; height: 280px; }
 }
 
