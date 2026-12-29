@@ -67,14 +67,14 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .hero-content h1 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.872rem, 5.76vw, 3.456rem);
+    font-size: clamp(2.0592rem, 6.336vw, 3.8016rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
     margin-bottom: 14px;
     text-shadow: 0 2px 20px rgba(20, 35, 15, 0.4);
 }
-.hero-content .date { font-family: var(--font-display); font-style: italic; font-size: clamp(.96rem, 2.8vw, 1.44rem); letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(20, 35, 15, 0.4); }
-.hero-content .location { font-size: clamp(.8rem, 2.4vw, .96rem); letter-spacing: 0.08em; margin-top: 10px; text-shadow: 0 1px 10px rgba(20, 35, 15, 0.4); }
+.hero-content .date { font-family: var(--font-display); font-style: italic; font-size: clamp(1.056rem, 3.08vw, 1.584rem); letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(20, 35, 15, 0.4); }
+.hero-content .location { font-size: clamp(.88rem, 2.64vw, 1.056rem); letter-spacing: 0.08em; margin-top: 10px; text-shadow: 0 1px 10px rgba(20, 35, 15, 0.4); }
 
 @keyframes fade-up { from { opacity: 0; translate: 0 26px; } }
 
@@ -123,7 +123,7 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 .mobile-nav { display: none; }
 .mobile-nav summary { display: none; }
 .nav-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; }
-.navbar a { position: relative; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .864rem; padding: 6px 8px; }
+.navbar a { position: relative; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9504rem; padding: 6px 8px; }
 .navbar a::after {
     content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px;
     background: var(--wheat);
@@ -152,13 +152,13 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
     .mobile-nav summary::after { content: "☰"; margin-left: 9px; color: var(--moss); }
     .mobile-nav[open] summary::after { content: "×"; font-size: 1.2em; }
     .nav-links { flex-direction: column; align-items: center; gap: 4px; padding-top: 10px; }
-    .navbar a { font-size: .8rem; padding: 5px 8px; }
+    .navbar a { font-size: .88rem; padding: 5px 8px; }
 }
 
 /* ---------- Sections & grid ---------- */
 .container { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
 
-.container h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.224rem, 3.24vw, 1.728rem); letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 14px; color: var(--moss); }
+.container h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3464rem, 3.564vw, 1.9008rem); letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 14px; color: var(--moss); }
 
 /* Jasmine flower divider beneath section headings. */
 /* Jasmine flower divider beneath section headings. */
@@ -182,21 +182,21 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
     transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 .card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(74, 90, 40, 0.16); border-top-color: var(--wheat); }
-.card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 8px; color: var(--moss); }
+.card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; color: var(--moss); }
 .card p { margin-left: 0; }
 .card .map-line {
     margin-top: 2px;
     color: var(--muted);
-    font-size: .74rem;
+    font-size: .814rem;
     line-height: 1.35;
 }
 .card .map-line span { display: block; }
 .card .map-link-row { line-height: 1.3; }
-.card .map-link-row .map-link { font-size: .74rem; }
+.card .map-link-row .map-link { font-size: .814rem; }
 .map-link, .map-link:visited {
     position: relative;
     color: var(--moss);
-    font-size: .704rem;
+    font-size: .7744rem;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
@@ -257,7 +257,7 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
 
 
 /* ---------- Footer: grass edge with a hen and a chick ---------- */
-footer { position: relative; margin-top: 30px; padding: 40px 20px 34px; text-align: center; background-color: var(--moss); color: #eef0dc; font-size: .76rem; }
+footer { position: relative; margin-top: 30px; padding: 40px 20px 34px; text-align: center; background-color: var(--moss); color: #eef0dc; font-size: .836rem; }
 footer::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26'%3E%3Cpath d='M0 26L6 7L10 26ZM12 26L20 0L26 26ZM28 26L34 11L40 26ZM42 26L48 4L54 26ZM54 26L58 13L60 26Z' fill='%232f4a2c'/%3E%3C/svg%3E") repeat-x bottom / 60px 26px;
@@ -330,7 +330,7 @@ body { background: #faf8f3; }
 .home-nav.scrolled { padding-top: 20px; padding-bottom: 20px; }
 .home-nav .home-brand {
     color: #fff;
-    font-size: clamp(.92rem, 1.6vw, 1.24rem);
+    font-size: clamp(1.012rem, 1.76vw, 1.364rem);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -338,7 +338,7 @@ body { background: #faf8f3; }
 .home-nav .nav-wide { align-items: center; gap: clamp(12px, 2.4vw, 34px); }
 .home-nav .nav-wide a, .home-nav .nav-links a {
     color: #fff;
-    font-size: .76rem;
+    font-size: .836rem;
     font-weight: 500;
     border-radius: 0;
 }
@@ -389,20 +389,20 @@ body { background: #faf8f3; }
     background-color: rgba(25, 30, 29, .24);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     box-shadow: none;
-    font-size: .95rem;
+    font-size: 1.045rem;
     font-weight: 600;
 }
 .hero-content { margin-top: 0; }
 .hero-content h1 {
     font-family: var(--font-display);
-    font-size: clamp(1.872rem, 4.32vw, 3.024rem);
+    font-size: clamp(2.0592rem, 4.752vw, 3.3264rem);
     font-weight: 600;
     letter-spacing: -.035em;
     text-shadow: 0 2px 18px rgba(0,0,0,.24);
 }
 .hero-content .date, .hero-content .location {
     font-family: var(--font-body);
-    font-size: clamp(.84rem, 1.76vw, 1.16rem);
+    font-size: clamp(.924rem, 1.936vw, 1.276rem);
     letter-spacing: 0;
 }
 .hero-content .date { font-family: var(--font-display); font-style: italic; }
@@ -424,7 +424,7 @@ body { background: #faf8f3; }
     margin: 0 auto 28px;
     color: var(--moss);
     font-family: var(--font-body);
-    font-size: clamp(1.44rem, 3.6vw, 2.304rem);
+    font-size: clamp(1.584rem, 3.96vw, 2.5344rem);
     font-weight: 600;
     letter-spacing: -.03em;
     line-height: 1.15;
@@ -482,7 +482,7 @@ body { background: #faf8f3; }
         align-items: center;
         padding: 11px 14px;
         border-bottom: 1px solid rgba(255,255,255,.12);
-        font-size: .8rem;
+        font-size: .88rem;
         line-height: 1.35;
         touch-action: manipulation;
     }
@@ -495,7 +495,7 @@ body { background: #faf8f3; }
         min-height: 39px;
         max-width: 100px;
         padding-left: 9px;
-        font-size: .95rem;
+        font-size: 1.045rem;
         touch-action: manipulation;
     }
     .home-nav.subpage-nav .nav-links { background: rgba(255,255,255,.99); }
@@ -512,13 +512,13 @@ body { background: #faf8f3; }
 }
 @media (max-width: 420px) {
     .home-nav { padding: 14px 12px; gap: 8px; }
-    .home-nav .home-brand { font-size: .8rem; }
+    .home-nav .home-brand { font-size: .88rem; }
     .home-nav .mobile-nav { margin-left: 0; }
     .home-nav .mobile-nav summary { width: 46px; min-width: 46px; height: 46px; }
     .home-nav .lang-switcher { margin-left: 0; }
     .home-nav .lang-switcher select { max-width: 92px; }
     .home-nav .nav-links { right: 12px; width: min(22rem, calc(100vw - 24px)); }
-    .hero-content h1 { font-size: clamp(1.584rem, 7.92vw, 2.16rem); }
+    .hero-content h1 { font-size: clamp(1.7424rem, 8.712vw, 2.376rem); }
 }
 
-body { font-size: .8rem; }
+body { font-size: .88rem; }
