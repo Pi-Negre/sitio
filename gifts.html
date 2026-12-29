@@ -24,8 +24,13 @@
             <a class="nav-rsvp" href="index.html#rsvp" data-i18n="rsvp_short">RSVP</a>
         </div>
         <details class="mobile-nav">
-            <summary data-i18n="nav_menu">Menu</summary>
+            <summary data-i18n-aria-label="nav_menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+            <button class="mobile-menu-backdrop" type="button" aria-hidden="true" tabindex="-1"></button>
             <div class="nav-links">
+                <div class="mobile-menu-heading">
+                    <span class="mobile-menu-brand" data-i18n="title">Elisa e Giovanni</span>
+                    <button class="mobile-menu-close" type="button" aria-label="Chiudi menu" data-i18n-aria-label="nav_close">×</button>
+                </div>
                 <a href="index.html#info" data-i18n="nav_info">Informazioni</a>
                 <a href="giochi/index.html" class="nav-games" data-i18n="nav_games">Area giochi</a>
                 <a href="gifts.html" aria-current="page" data-i18n="nav_gifts">Un pensiero per noi</a>
