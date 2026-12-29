@@ -211,21 +211,6 @@ body {
     line-height: 1.8;
 }
 
-/* SCROLL ANIMATIONS */
-
-.js-enabled .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.js-enabled .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 @media (max-width: 650px) {
     .gift-page {
         padding: 17.5px 18px 27.5px;
@@ -247,12 +232,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .js-enabled .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
     .gift-image img,
     .copy-iban {
         transition: none;

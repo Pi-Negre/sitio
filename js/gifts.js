@@ -1,30 +1,4 @@
 
-document.documentElement.classList.add("js-enabled");
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const elements = document.querySelectorAll(".reveal");
-
-    const observer = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-    elements.forEach((element) => {
-        observer.observe(element);
-    });
-
-});
-
 async function copyIban() {
     const ibanElement = document.getElementById("iban");
     const button = document.querySelector(".copy-iban");
