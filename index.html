@@ -9,51 +9,49 @@
     <link rel="icon" type="image/png" href="assets/images/gelsomino_small.png">
     <script src="js/language.js" data-language-file="lang.json" defer></script>
     <!-- Bump the query version to refresh cached stylesheet changes. -->
-    <link rel="stylesheet" href="styles/site.css?v=9">
+    <link rel="stylesheet" href="styles/site.css?v=10">
     <link rel="stylesheet" href="language-switcher.css">
     <script src="js/home.js" defer></script>
 </head>
-<body>
+<body id="top">
 
-    <!-- Language selector, positioned in the upper-right corner. -->
-    <div class="lang-switcher">
-        <select id="lang-select" aria-label="Language / Lingua">
-            <option value="it">Italiano</option>
-            <option value="en">English</option>
-        </select>
-    </div>
-
-    <!-- Hero section -->
     <header class="hero">
         <div class="scene" aria-hidden="true">
             <img class="hero-image" src="assets/images/gioeli.jpeg" alt="">
         </div>
+        <nav class="navbar home-nav" aria-label="Navigazione principale">
+            <a class="home-brand" href="#top" data-i18n="title">Elisa e Giovanni</a>
+            <div class="nav-wide">
+                <a href="#info" data-i18n="nav_info">Informazioni</a>
+                <a href="giochi/index.html" data-i18n="nav_games">Area giochi</a>
+                <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
+                <a href="photos.html" data-i18n="nav_photos">Foto</a>
+                <a class="nav-rsvp" href="#rsvp" data-i18n="rsvp_short">RSVP</a>
+            </div>
+            <details class="mobile-nav">
+                <summary aria-label="Apri menu"><span data-i18n="nav_menu">Menu</span></summary>
+                <div class="nav-links">
+                    <a href="#info" data-i18n="nav_info">Informazioni</a>
+                    <a href="giochi/index.html" data-i18n="nav_games">Area giochi</a>
+                    <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
+                    <a href="photos.html" data-i18n="nav_photos">Foto</a>
+                    <a href="#rsvp" data-i18n="rsvp_short">RSVP</a>
+                </div>
+            </details>
+            <div class="lang-switcher">
+                <select id="lang-select" aria-label="Language / Lingua">
+                    <option value="it">Italiano</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </nav>
         <div class="hero-content">
             <h1 data-i18n="title">Elisa e Giovanni</h1>
             <p class="date">08.05.2027</p>
             <p class="location" data-i18n="location">Milano, Italia</p>
-            <a href="#rsvp" class="btn" data-i18n="rsvp_btn">Conferma presenza (RSVP)</a>
+            <a href="#rsvp" class="btn" data-i18n="rsvp_short">RSVP</a>
         </div>
     </header>
-
-    <!-- Main navigation -->
-    <nav class="navbar">
-        <div class="nav-wide">
-            <a href="#info" data-i18n="nav_info">Info Utili</a>
-            <a href="giochi/index.html" data-i18n="nav_games">Area Giochi</a>
-            <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
-            <a href="photos.html" data-i18n="nav_photos">Foto</a>
-        </div>
-        <details class="mobile-nav">
-            <summary data-i18n="nav_menu">Menu</summary>
-            <div class="nav-links">
-                <a href="#info" data-i18n="nav_info">Info Utili</a>
-                <a href="giochi/index.html" data-i18n="nav_games">Area Giochi</a>
-                <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
-                <a href="photos.html" data-i18n="nav_photos">Foto</a>
-            </div>
-        </details>
-    </nav>
 
     <!-- Wedding information -->
     <section id="info" class="container">
