@@ -299,3 +299,172 @@ footer.footer-landscape::before { display: none; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Wedding navigation and home landing page ---------- */
+html { scroll-padding-top: 24px; }
+body { background: #faf8f3; }
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 120px 24px 70px;
+    align-items: center;
+    background: #777;
+}
+.hero-image { object-position: center 46%; }
+.scene::after {
+    background: linear-gradient(180deg, rgba(20, 25, 24, .40), rgba(20, 25, 24, .12) 48%, rgba(20, 25, 24, .34));
+}
+.home-nav {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px clamp(22px, 4vw, 64px);
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+}
+.home-nav.scrolled { padding-top: 20px; padding-bottom: 20px; }
+.home-nav .home-brand {
+    color: #fff;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 600;
+    white-space: nowrap;
+}
+.home-nav .home-brand::after { display: none; }
+.home-nav .nav-wide { align-items: center; gap: clamp(12px, 2.4vw, 34px); }
+.home-nav .nav-wide a, .home-nav .nav-links a {
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 500;
+    border-radius: 0;
+}
+.home-nav .nav-wide a::after { background: #fff; }
+.home-nav .nav-wide .nav-rsvp {
+    min-width: 108px;
+    padding: 14px 20px;
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: 0;
+    text-align: center;
+    font-weight: 600;
+}
+.home-nav .nav-rsvp::after { display: none; }
+.home-nav .nav-rsvp:hover { background: #fff; color: var(--ink); }
+.subpage-nav {
+    position: relative;
+    inset: auto;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 3px 14px rgba(42, 47, 35, .05);
+}
+.home-nav.subpage-nav .home-brand,
+.home-nav.subpage-nav .nav-wide a,
+.home-nav.subpage-nav .nav-links a { color: var(--ink); }
+.home-nav.subpage-nav .nav-wide a::after { background: var(--wheat); }
+.home-nav.subpage-nav .nav-wide .nav-rsvp {
+    border-color: var(--moss);
+    color: var(--moss);
+}
+.home-nav.subpage-nav .nav-wide .nav-rsvp:hover { background: var(--moss); color: #fff; }
+.home-nav.subpage-nav .lang-switcher select {
+    border-color: var(--line);
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232a2f23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.home-nav.subpage-nav .mobile-nav summary { color: var(--ink); border-color: var(--line); }
+.home-nav.subpage-nav .mobile-nav summary::after { color: var(--moss); }
+.home-nav.subpage-nav .nav-links { background: rgba(255, 255, 255, .98); box-shadow: 0 8px 24px rgba(42, 47, 35, .14); }
+.home-nav.subpage-nav .nav-links a { color: var(--ink); }
+.home-nav .lang-switcher { position: static; }
+.home-nav .lang-switcher select {
+    min-height: 34px;
+    padding: 6px 28px 6px 10px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 0;
+    color: #fff;
+    background-color: rgba(25, 30, 29, .24);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    box-shadow: none;
+    font-size: .8rem;
+}
+.hero-content { margin-top: 0; }
+.hero-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    text-shadow: 0 2px 18px rgba(0,0,0,.24);
+}
+.hero-content .date, .hero-content .location {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+    letter-spacing: 0;
+}
+.hero-content .date { font-family: var(--font-display); font-style: italic; }
+.hero-content .location { margin-top: 4px; }
+.hero .btn {
+    min-width: 144px;
+    margin-top: 40px;
+    padding: 13px 28px;
+    border: 1.5px solid #fff;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font-size: .95rem;
+}
+.hero .btn:hover { background: #fff; color: var(--ink); box-shadow: none; }
+.container { scroll-margin-top: 20px; }
+#rsvp { scroll-margin-top: 20px; }
+.page-heading {
+    margin: 0 auto 28px;
+    color: var(--moss);
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+@media (max-width: 760px) {
+    .home-nav { padding: 18px 18px; gap: 10px; }
+    .home-nav .nav-wide { display: none; }
+    .home-nav .mobile-nav { display: block; margin-left: auto; }
+    .home-nav .mobile-nav summary {
+        display: block;
+        padding: 9px 13px;
+        border: 1px solid rgba(255,255,255,.75);
+        border-radius: 0;
+        color: #fff;
+        font-size: .9rem;
+        list-style: none;
+    }
+    .home-nav .mobile-nav summary::-webkit-details-marker { display: none; }
+    .home-nav .mobile-nav summary::after { content: "\2630"; margin-left: 9px; }
+    .home-nav .mobile-nav[open] summary::after { content: "\00D7"; font-size: 1.1em; }
+    .home-nav .nav-links {
+        position: absolute;
+        top: calc(100% - 8px);
+        right: 18px;
+        min-width: 210px;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 14px;
+        background: rgba(30, 35, 33, .9);
+        backdrop-filter: blur(10px);
+    }
+    .home-nav .nav-links a { display: block; padding: 10px 4px; }
+    .home-nav .nav-links a::after { display: none; }
+    .home-nav .lang-switcher select { max-width: 92px; }
+    .hero { padding: 100px 20px 50px; }
+    .hero-image { object-position: 54% center; }
+}
+@media (max-width: 420px) {
+    .home-nav { flex-wrap: wrap; }
+    .home-nav .home-brand { font-size: 1.05rem; }
+    .home-nav .lang-switcher { margin-left: 0; }
+    .hero-content h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
+}
