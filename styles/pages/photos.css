@@ -23,6 +23,10 @@ body {
     line-height: 1.1;
 }
 
+.back-home-wrap .back-link.back-home {
+    margin: 15px 0 68px;
+}
+
 .photos-flower {
     width: 72px;
     height: 72px;
