@@ -6,13 +6,21 @@ body {
 .photos-card {
     max-width: 650px;
     margin: 55px auto 20px;
-    padding: 15px 26px;
+    padding: 25px 26px 15px;
     border: 1px solid #d8dfd1;
     border-top: 4px solid var(--moss);
     border-radius: 8px;
     background: #fffdf6;
     box-shadow: 0 6px 18px rgba(47, 74, 44, 0.08);
     text-align: center;
+}
+
+.photos-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.144rem, 2.64vw, 1.496rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.1;
 }
 
 .photos-flower {
@@ -55,7 +63,7 @@ body {
 .photos-card .btn { margin-top: 16px; }
 
 @media (max-width: 600px) {
-    .photos-card { margin: 20px 14px 30px; padding: 10px 14px; }
+    .photos-card { margin: 20px 14px 30px; padding: 20px 14px 10px; }
     .photos-link { margin-top: 14px; padding: 10px 12px; font-size: .814rem; }
 }
 
