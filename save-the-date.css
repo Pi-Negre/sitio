@@ -3,7 +3,7 @@
   --env-h: calc(var(--w) * .69);
   --env-top: calc(var(--w) * .23);
   --drop: calc(var(--w) * .8);        /* how far the envelope slides down */
-  --time: 4.5s;
+  --time: 3.5s;
   --paper: #f4f3ec;
   --zoom: 1;                          /* final size of the scene, set by the script */
 }
