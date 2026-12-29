@@ -479,11 +479,14 @@ body { background: #faf8f3; }
         background: var(--paper);
         color: var(--ink);
         box-shadow: -16px 0 48px rgba(0,0,0,.18);
+        opacity: 0;
         transform: translateX(105%);
-        transition: transform .28s cubic-bezier(.2,.8,.2,1);
         overscroll-behavior: contain;
     }
-    .home-nav .mobile-nav[open] .nav-links { transform: translateX(0); }
+    .home-nav .mobile-nav[open] .nav-links {
+        opacity: 1;
+        transform: translateX(0);
+    }
     .home-nav .mobile-menu-backdrop {
         position: fixed;
         inset: 0;
@@ -496,10 +499,11 @@ body { background: #faf8f3; }
         border-radius: 0;
         background: rgba(20,25,24,.38);
         opacity: 0;
-        transition: opacity .28s ease;
         touch-action: manipulation;
     }
-    .home-nav .mobile-nav[open] .mobile-menu-backdrop { opacity: 1; }
+    .home-nav .mobile-nav[open] .mobile-menu-backdrop {
+        opacity: 1;
+    }
     .mobile-menu-heading {
         display: flex;
         min-height: 54px;
