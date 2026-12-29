@@ -2,14 +2,18 @@ const scene = document.getElementById('scene');
 const card = document.getElementById('card');
 
 const MARGIN = 16; // space left on each side of the card at the end, in px
+const TOP = 24;    // space above the card at the end, in px
 
 // Work out how much the scene can grow on this screen
 function fit() {
   const w = scene.offsetWidth; // unaffected by the scaling itself
   const { clientWidth, clientHeight } = document.documentElement;
   const byWidth = (clientWidth - 2 * MARGIN) / (w * 0.66 * 1.1); // card's final width
-  const byHeight = (clientHeight / 2 - 28) / (w * 0.6);          // keeps the link on screen
-  scene.style.setProperty('--zoom', Math.max(1, Math.min(byWidth, byHeight)));
+  const byHeight = (clientHeight - TOP - 96) / (w * 1.11);       // leaves room for link and button
+  const zoom = Math.max(1, Math.min(byWidth, byHeight));
+  const cardTop = clientHeight / 2 - w * 0.508 * zoom; // where the card would end if centred
+  scene.style.setProperty('--zoom', zoom);
+  scene.style.setProperty('--shift', Math.min(0, TOP - cardTop) + 'px');
 }
 window.addEventListener('resize', fit);
 

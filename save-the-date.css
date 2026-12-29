@@ -3,7 +3,7 @@
   --env-h: calc(var(--w) * .69);
   --env-top: calc(var(--w) * .23);
   --drop: calc(var(--w) * .8);        /* how far the envelope slides down */
-  --time: 2.4s;
+  --time: 4.5s;
   --paper: #f4f3ec;
   --zoom: 1;                          /* final size of the scene, set by the script */
 }
@@ -112,9 +112,10 @@ body {
 /* Timeline: open flap, slide envelope down, turn card upright, all while growing */
 .scene.play { animation: zoom var(--time) ease-in-out both; }
 @keyframes zoom {
-  from { scale: 1; }
-  to   { scale: var(--zoom); }
+  from { scale: 1; translate: 0 calc(var(--shift, 0px) * .4); }
+  to   { scale: var(--zoom); translate: 0 var(--shift, 0px); }
 }
+.back, .pocket { will-change: transform; } /* avoids redrawing the paper texture each frame */
 .play .back   { animation: slide var(--time) both; }
 .play .pocket { animation: slide var(--time) both; }
 .play .flap   { animation: flap var(--time) both; }
@@ -126,14 +127,14 @@ body {
 }
 
 @keyframes slide {
-  0%, 40%   { transform: translateY(0); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+  0%, 40%   { transform: translateY(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   71%, 100% { transform: translateY(var(--drop)); }
 }
 @keyframes flap {
   0%, 14%   { z-index: 4; transform: translateY(0) perspective(1400px) rotateX(0); animation-timing-function: ease-in; }
   22.9%     { z-index: 4; }
   23%       { z-index: 1; transform: translateY(0) perspective(1400px) rotateX(90deg); animation-timing-function: ease-out; }
-  32%, 40%  { transform: translateY(0) perspective(1400px) rotateX(180deg); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+  32%, 40%  { transform: translateY(0) perspective(1400px) rotateX(180deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   71%, 100% { z-index: 1; transform: translateY(var(--drop)) perspective(1400px) rotateX(180deg); }
 }
 /* The card turns while the envelope is still sliding */
