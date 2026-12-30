@@ -106,7 +106,9 @@ animation:fade-up .9s calc(.5s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) both}
 .g-lidl:hover .icon svg{animation:roll .8s ease-in-out infinite alternate}
 @keyframes roll{to{transform:translateX(3px) rotate(4deg)}}
 
-.back-link{margin:18px 0 0px;animation:fade-up .9s 1s cubic-bezier(.2,.8,.2,1) both}
+body .game-menu ~ .back-link,body .game-menu ~ .back-link:visited{display:inline-flex;align-items:center;justify-content:center;margin:24px 0 0;padding:12px 22px;border:2px solid var(--sea);border-radius:14px;background:var(--sea);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 16px rgba(31,78,140,.2);transition:background .2s,color .2s,transform .2s,box-shadow .2s;animation:fade-up .9s 1s cubic-bezier(.2,.8,.2,1) both}
+body .game-menu ~ .back-link:hover{background:#2b65a5;border-color:#2b65a5;color:#fff;transform:translateY(-2px);box-shadow:0 9px 20px rgba(31,78,140,.24)}
+body .game-menu ~ .back-link::after{display:none}
 
 @media (max-width: 600px) {
   .band { padding-top: 64px; }
