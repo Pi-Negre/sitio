@@ -781,6 +781,7 @@ body { font-size: .88rem; }
     width: 25px;
     height: 25px;
     border-width: 4px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .45)) drop-shadow(0 4px 14px rgba(0, 0, 0, .3));
 }
 .scroll-cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .scroll-cue.menu-open { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
