@@ -51,10 +51,17 @@
             });
         })();
 
-        // Add a shadow to the navbar when the page scrolls.
+        // Keep the home navigation clear over the hero, then give it a page background.
         (function () {
             const nav = document.querySelector(".navbar");
-            const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
+            if (!nav) return;
+            const hero = document.querySelector(".hero");
+            const onScroll = () => {
+                const pastHero = nav.classList.contains("subpage-nav")
+                    ? window.scrollY > 10
+                    : hero && hero.getBoundingClientRect().bottom <= nav.offsetHeight;
+                nav.classList.toggle("scrolled", Boolean(pastHero));
+            };
             addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
         })();
