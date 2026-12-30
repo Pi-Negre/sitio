@@ -8,87 +8,162 @@
     <link rel="icon" type="image/png" href="../assets/images/gelsomino_small.png">
     <script src="../js/language.js" data-language-file="../lang.json" defer></script>
     <script src="../js/language-menu.js" defer></script>
-    <link rel="stylesheet" href="../styles/site.css?v=15">
+    <script src="../js/reveal.js" defer></script>
+    <link rel="stylesheet" href="../styles/site.css?v=25">
     <link rel="stylesheet" href="../language-switcher.css?v=3">
     <link rel="stylesheet" href="../navigation.css?v=2">
     <link rel="stylesheet" href="../styles/pages/gifts.css?v=11">
-    <style>
-        @media (max-width: 600px) {
-            .navbar { display: flex; }
-            .nav-wide { display: flex; }
-            .mobile-nav { display: none; }
-        }
-    </style>
+    <script src="../js/navigation.js" defer></script>
 </head>
 <body>
-    <div class="lang-switcher">
-        <select id="lang-select" aria-label="Language / Lingua">
-            <option value="it">ITA</option>
-            <option value="en">ENG</option>
-        </select>
-    </div>
-
-    <header class="gift-banner">
-        <p class="gift-eyebrow">Elisa <span aria-hidden="true">&amp;</span> Giovanni</p>
-        <h1 data-i18n="gifts_title">Se vi fa piacere farci un regalo</h1>
-    </header>
-
-    <nav class="navbar" aria-label="Navigazione principale">
+    <nav class="navbar home-nav subpage-nav" aria-label="Navigazione principale">
+        <a class="home-brand" href="index.html" data-i18n="title">Elisa e Giovanni</a>
         <div class="nav-wide">
             <a href="index.html#info" data-i18n="nav_info">Informazioni</a>
             <a href="gifts.html" aria-current="page" data-i18n="nav_gifts">Sogni nel cassetto</a>
         </div>
         <details class="mobile-nav">
-            <summary data-i18n="nav_menu">Menu</summary>
+            <summary data-i18n-aria-label="nav_menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+            <button class="mobile-menu-backdrop" type="button" aria-hidden="true" tabindex="-1"></button>
             <div class="nav-links">
+                <div class="mobile-menu-heading">
+                    <span class="mobile-menu-brand" data-i18n="title">Elisa e Giovanni</span>
+                    <button class="mobile-menu-close" type="button" aria-label="Chiudi menu" data-i18n-aria-label="nav_close">×</button>
+                </div>
                 <a href="index.html#info" data-i18n="nav_info">Informazioni</a>
                 <a href="gifts.html" aria-current="page" data-i18n="nav_gifts">Un pensiero per noi</a>
             </div>
         </details>
+        <div class="lang-switcher">
+            <select id="lang-select" aria-label="Language / Lingua">
+                <option value="it">ITA</option>
+                <option value="en">ENG</option>
+            </select>
+        </div>
     </nav>
 
     <main class="gift-page">
+
         <section class="gift-intro reveal">
-            <div class="gift-flower" aria-hidden="true"></div>
-            <p data-i18n="gifts_intro">La vostra presenza è già il regalo più bello. Se vi fa piacere, ecco alcuni dei sogni che vorremmo realizzare insieme.</p>
+            <h2 class="page-heading" data-i18n="gifts_title">Sogni nel cassetto</h2>
+            <p data-i18n="gifts_intro">
+                La vostra presenza è già il regalo più bello. Se vi fa piacere, ecco alcuni dei sogni che vorremmo realizzare insieme.
+            </p>
         </section>
 
         <section class="gift-gallery">
+
             <article class="gift-item reveal">
-                <div class="gift-image"><img src="../assets/images/islanda.jpeg" alt="Viaggio di nozze" data-i18n-alt="gift_honeymoon_alt" loading="lazy"></div>
-                <div class="gift-caption"><h3 data-i18n="gift_honeymoon">Il nostro viaggio di nozze</h3><p data-i18n="gift_honeymoon_desc">Un viaggio speciale, nelle fredde terre Islandesi, per fuggire dalla canicola Catalana. Un sogno nel cassetto since 2020.</p></div>
+                <div class="gift-image">
+                    <img src="../assets/images/islanda.jpg"
+                        alt="Viaggio di nozze" data-i18n-alt="gift_honeymoon_alt"
+                        loading="lazy">
+                </div>
+                <div class="gift-caption">
+                    <h3 data-i18n="gift_honeymoon">Il nostro viaggio di nozze</h3>
+                    <p data-i18n="gift_honeymoon_desc">
+                        Un viaggio speciale, nelle fredde terre Islandesi, per fuggire dalla canicola Catalana.
+                        Un sogno nel cassetto since 2020.
+                    </p>
+                </div>
             </article>
+
             <article class="gift-item reveal">
-                <div class="gift-image"><img src="../assets/images/casa.jpeg" alt="La nostra casa" data-i18n-alt="gift_home_alt" loading="lazy"></div>
-                <div class="gift-caption"><h3 data-i18n="gift_home">La nostra casa</h3><p data-i18n="gift_home_desc">Per rendere la nostra casa ancora più accogliente ed ospitare ancora più amici.</p></div>
+                <div class="gift-image">
+                    <img src="../assets/images/casa.jpeg"
+                        alt="La nostra casa" data-i18n-alt="gift_home_alt"
+                        loading="lazy">
+                </div>
+                <div class="gift-caption">
+                    <h3 data-i18n="gift_home">La nostra casa</h3>
+                    <p data-i18n="gift_home_desc">
+                        Per rendere la nostra casa ancora più accogliente ed ospitare ancora più amici.
+                    </p>
+                </div>
             </article>
+
             <article class="gift-item reveal">
-                <div class="gift-image"><img src="../assets/images/manifattura.jpeg" alt="Esperienze speciali" data-i18n-alt="gift_experiences_alt" loading="lazy"></div>
-                <div class="gift-caption"><h3 data-i18n="gift_experiences">Manifattura</h3><p data-i18n="gift_experiences_desc">Attrezzi e laboratori per falegnameria e altro anocora. Non ci stanchiamo mai di costruire e creare, farlo con gli strumenti e le competeenze corrette è sempre utile.</p></div>
+                <div class="gift-image">
+                    <img src="../assets/images/manifattura.jpeg"
+                        alt="Esperienze speciali" data-i18n-alt="gift_experiences_alt"
+                        loading="lazy">
+                </div>
+                <div class="gift-caption">
+                    <h3 data-i18n="gift_experiences">Manifattura</h3>
+                    <p data-i18n="gift_experiences_desc">
+                        Attrezzi e laboratori per falegnameria e altro anocora.
+                        Non ci stanchiamo mai di costruire e creare, farlo con gli strumenti e le competeenze corrette è sempre utile.
+                    </p>
+                </div>
             </article>
+
             <article class="gift-item reveal">
-                <div class="gift-image"><img src="../assets/images/montagna.jpeg" alt="La montagna" data-i18n-alt="gift_future_alt" loading="lazy"></div>
-                <div class="gift-caption"><h3 data-i18n="gift_future">La montagna</h3><p data-i18n="gift_future_desc">La montagna è una delle nostre tante passioni. Poterla affrontare in sicurezza è sempre una buona idea.</p></div>
+                <div class="gift-image">
+                    <img src="../assets/images/montagna.jpeg"
+                        alt="La montagna" data-i18n-alt="gift_future_alt"
+                        loading="lazy">
+                </div>
+                <div class="gift-caption">
+                    <h3 data-i18n="gift_future">La montagna</h3>
+                    <p data-i18n="gift_future_desc">
+                        La montagna è una delle nostre tante passioni. Poterla affrontare in sicurezza è sempre una buona idea.
+                    </p>
+                </div>
             </article>
+
         </section>
 
         <section class="bank-section reveal">
-            <h2 data-i18n="gifts_bank_title">Per realizzare i nostri sogni</h2>
+
+            <h3 data-i18n="gifts_bank_title">
+                Per realizzare i nostri sogni
+            </h3>
+
             <div class="gift-flower" aria-hidden="true"></div>
-            <p data-i18n="gifts_bank_desc">Se desiderate farci un regalo, potete contribuire a realizzare ai nostri sogni un mattoncino alla volta. Se volete, inserite nella causale cosa volete donarci, e penseremo a voi.</p>
+
+            <p data-i18n="gifts_bank_desc">
+                Se desiderate farci un regalo, potete contribuire a realizzare
+                ai nostri sogni un mattoncino alla volta.
+                Se volete, inserite nella causale cosa volete donarci, e penseremo a voi.
+            </p>
+
             <div class="bank-details">
-                <p><strong data-i18n="gifts_account_holders">Intestatari</strong><br>Elisa Legnani</p>
-                <p><strong>IBAN</strong><br><span id="iban">ES2584759123654879874</span></p>
-                <button class="copy-iban" type="button" onclick="copyIban()" data-i18n="gifts_copy_iban">Copia IBAN</button>
-                <p><strong data-i18n="gifts_reason_label">Causale</strong><br><span data-i18n="gifts_reason">Regalo di nozze. (Se volete anche cosa desiderate regalarci)</span></p>
+                <p><strong data-i18n="gifts_account_holders">Intestatari</strong><br>
+                    Elisa Legnani
+                </p>
+
+                <p><strong>IBAN</strong><br>
+                    <span id="iban">ES2584759123654879874</span>
+                </p>
+
+                <button class="copy-iban" type="button"
+                        onclick="copyIban()"
+                        data-i18n="gifts_copy_iban">
+                    Copia IBAN
+                </button>
+
+                <p><strong data-i18n="gifts_reason_label">Causale</strong><br>
+                    <span data-i18n="gifts_reason">Regalo di nozze. (Se volete anche cosa desiderate regalarci)</span>
+                </p>
             </div>
-            <p class="thank-you" data-i18n="gifts_thanks">Non ci sono parole per descrivere quanto siamo felici di condividere questo giorno con voi. Grazie per il vostro affetto, per la vostra presenza e per ogni pensiero che vorrete dedicarci.</p>
-            <p class="signature"><span data-i18n="gifts_signature">Grazie di cuore,</span><br><strong>Elisa e Giovanni</strong></p>
+            <p class="signature">
+                <span data-i18n="gifts_signature">Grazie di cuore!</span><br>
+            </p>
+
         </section>
-        <section class="back-home-wrap"><a class="back-link back-home" href="index.html" data-i18n="gifts_back">← Torna alla pagina principale</a></section>
+
+        <section class="back-home-wrap">
+            <a class="back-link back-home" href="index.html" data-i18n="gifts_back">← Torna alla pagina principale</a>
+        </section>
     </main>
 
-    <footer class="footer-landscape"><img src="../assets/images/blinnenhorn.png" alt="Panorama del Blinnenhorn"></footer>
+    <footer class="footer-landscape">
+        <img src="../assets/images/blinnenhorn.png" alt="Panorama del Blinnenhorn">
+    </footer>
+    <span class="scroll-cue" aria-hidden="true"><span></span></span>
+
     <script src="../js/gifts.js" defer></script>
+    <script src="../js/scroll-cue.js" defer></script>
+
 </body>
 </html>
