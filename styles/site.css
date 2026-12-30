@@ -183,7 +183,7 @@ a:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, 
     transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 #info .ceremony-card { flex: 0 1 420px; min-width: min(280px, 100%); }
-#info:has(.ceremony-card) { padding-bottom: 50px; }
+#info:has(.ceremony-card) { padding-bottom: 70px; }
 .card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(74, 90, 40, 0.16); border-top-color: var(--wheat); }
 .card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; color: var(--moss); }
 .card p { margin-left: 0; }
