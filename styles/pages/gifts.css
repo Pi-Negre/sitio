@@ -93,6 +93,17 @@ body {
     background: #eeeae0;
 }
 
+.gift-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.gift-image a:focus-visible {
+    outline: 3px solid var(--moss);
+    outline-offset: -3px;
+}
+
 .gift-image img {
     width: 100%;
     height: 100%;
