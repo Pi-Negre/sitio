@@ -4,34 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n-title="page_title">Elisa e Giovanni</title>
-    <meta name="description" data-i18n-content="meta_description" content="Il nostro matrimonio: informazioni e sogni nel cassetto.">
+    <meta name="description" data-i18n-content="meta_description" content="Il nostro matrimonio: informazioni, conferma presenza e giochi per gli invitati.">
     <meta name="theme-color" content="#2f4a2c">
     <link rel="icon" type="image/png" href="../assets/images/gelsomino_small.png">
     <script src="../js/language.js" data-language-file="../lang.json" defer></script>
     <script src="../js/language-menu.js" defer></script>
-    <link rel="stylesheet" href="../styles/site.css?v=15">
-    <style>
-        #info .card { flex: 0 1 420px; }
-        @media (max-width: 600px) {
-            .navbar { display: flex; }
-            .nav-wide { display: flex; }
-            .mobile-nav { display: none; }
-        }
-    </style>
+    <script src="../js/reveal.js" defer></script>
+    <!-- Bump the query version to refresh cached stylesheet changes. -->
+    <link rel="stylesheet" href="../styles/site.css?v=25">
     <link rel="stylesheet" href="../language-switcher.css?v=3">
+    <script src="../js/home.js" defer></script>
+    <script src="../js/navigation.js" defer></script>
 </head>
-<body>
-    <div class="lang-switcher on-dark">
-        <select id="lang-select" aria-label="Language / Lingua">
-            <option value="it">ITA</option>
-            <option value="en">ENG</option>
-        </select>
-    </div>
+<body id="top">
 
     <header class="hero">
         <div class="scene" aria-hidden="true">
             <img class="hero-image" src="../assets/images/gioeli.jpeg" alt="">
         </div>
+        <nav class="navbar home-nav" aria-label="Navigazione principale">
+            <a class="home-brand" href="#top" data-i18n="title">Elisa e Giovanni</a>
+            <div class="nav-wide">
+                <a href="#info" data-i18n="nav_info">Informazioni</a>
+                <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
+            </div>
+            <details class="mobile-nav">
+                <summary data-i18n-aria-label="nav_menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+                <button class="mobile-menu-backdrop" type="button" aria-hidden="true" tabindex="-1"></button>
+                <div class="nav-links">
+                    <div class="mobile-menu-heading">
+                        <span class="mobile-menu-brand" data-i18n="title">Elisa e Giovanni</span>
+                        <button class="mobile-menu-close" type="button" aria-label="Chiudi menu" data-i18n-aria-label="nav_close">×</button>
+                    </div>
+                    <a href="#info" data-i18n="nav_info">Informazioni</a>
+                    <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
+                </div>
+            </details>
+            <div class="lang-switcher">
+                <select id="lang-select" aria-label="Language / Lingua">
+                    <option value="it">ITA</option>
+                    <option value="en">ENG</option>
+                </select>
+            </div>
+        </nav>
         <div class="hero-content">
             <h1 data-i18n="title">Elisa e Giovanni</h1>
             <p class="date">08.05.2027</p>
@@ -39,38 +54,26 @@
         </div>
     </header>
 
-    <nav class="navbar">
-        <div class="nav-wide">
-            <a href="#info" data-i18n="nav_info">Info Utili</a>
-            <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
+    <!-- Wedding information -->
+    <section id="info" class="container reveal">
+        <h2 data-i18n="details_title">Informazioni</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <h3 data-i18n="ceremony_title">Cerimonia</h3>
+                <p data-i18n="ceremony_time">Ore 11:00 - Chiesa S. Ildefonso</p>
+                <p class="map-line"><span data-i18n="ceremony_address">Piazzale Damiano Chiesa, 7,</span><span data-i18n="ceremony_locality">20149 Milano</span></p>
+                <p class="map-link-row"><a class="map-link" href="https://www.google.com/maps/place/Parrocchia+di+Sant%27Ildefonso/@45.4844336,9.1522581,611m/data=!3m3!1e3!4b1!5s0x4786c10dfdbbd6a1:0x8bac2d370e8af829!4m6!3m5!1s0x4786c10dfe821055:0x3b94d94be8fe924e!8m2!3d45.4844336!4d9.154833!16s%2Fg%2F1yh9tpr32?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" data-i18n="map_link">Apri su Maps →</a></p>
+            </div>
         </div>
-        <details class="mobile-nav">
-            <summary data-i18n="nav_menu">Menu</summary>
-            <div class="nav-links">
-                <a href="#info" data-i18n="nav_info">Info Utili</a>
-                <a href="gifts.html" data-i18n="nav_gifts">Sogni nel cassetto</a>
-            </div>
-        </details>
-    </nav>
+    </section>
 
-    <main>
-        <section id="info" class="container">
-            <h2 data-i18n="details_title">Informazioni</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3 data-i18n="ceremony_title">Cerimonia</h3>
-                    <p data-i18n="ceremony_time">Ore 11:00 - Chiesa S. Ildefonso</p>
-                    <div class="address-block">
-                        <p class="map-line"><span data-i18n="ceremony_address">Piazzale Damiano Chiesa, 7</span><span data-i18n="ceremony_locality">20149 Milano</span></p>
-                        <p class="map-link-row"><a class="map-link" href="https://www.google.com/maps/place/Parrocchia+di+Sant%27Ildefonso/@45.4844336,9.1522581,611m/data=!3m3!1e3!4b1!5s0x4786c10dfdbbd6a1:0x8bac2d370e8af829!4m6!3m5!1s0x4786c10dfe821055:0x3b94d94be8fe924e!8m2!3d45.4844336!4d9.154833!16s%2Fg%2F1yh9tpr32?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" data-i18n="map_link">Apri su Maps →</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer-landscape">
+<footer class="footer-landscape">
         <img src="../assets/images/blinnenhorn.png" alt="Panorama del Blinnenhorn">
     </footer>
+    <span class="scroll-cue" aria-hidden="true"><span></span></span>
+    <script src="../js/scroll-cue.js?v=2" defer></script>
+
+
+
 </body>
 </html>
