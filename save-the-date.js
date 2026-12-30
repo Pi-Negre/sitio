@@ -25,6 +25,7 @@ function play() {
 }
 
 document.getElementById('replay').addEventListener('click', play);
+document.getElementById('open').addEventListener('click', play);
 
-// Start only once the picture is ready, so it never pops in halfway
-card.decode().catch(() => {}).then(() => setTimeout(play, 300));
+// Prepare the layout without opening the envelope automatically.
+card.decode().catch(() => {}).then(fit);

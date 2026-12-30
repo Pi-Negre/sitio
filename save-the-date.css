@@ -85,22 +85,42 @@ body {
 }
 .outside { background: linear-gradient(#f1f0e8, #f8f7f1); }
 .inside  { background: #ecebe2; transform: rotateY(180deg); }
+.open-button,
 .envelope-link {
   position: absolute;
   z-index: 6;
-  top: calc(var(--env-top) + var(--drop) + var(--w) * .14);
   left: 50%;
   translate: -50% 0;
-  scale: calc(1 / var(--zoom));
   color: #c66b24;
   font: 400 clamp(11px, 2.2vw, 15px)/1.2 "Instrument Sans", sans-serif;
-  text-decoration: none;
   white-space: nowrap;
+}
+.open-button {
+  top: calc(var(--env-top) + var(--env-h) * .28);
+  border: 0;
+  padding: 4px 14px;
+  background: transparent;
+  color: #79502e;
+  font: 400 clamp(28px, 4.5vw, 40px)/1 Allura, cursive;
+  text-shadow: 0 1px 1px rgb(255 255 255 / .8);
+  cursor: pointer;
+}
+.envelope-link {
+  top: calc(var(--env-top) + var(--drop) + var(--w) * .14);
+  scale: calc(1 / var(--zoom));
+  text-decoration: none;
+  font: 400 clamp(18px, 2.8vw, 25px)/1 Allura, cursive;
   opacity: 0;
   pointer-events: none;
 }
+.link-arrow {
+  font: 400 clamp(11px, 2.2vw, 15px)/1.2 "Instrument Sans", sans-serif;
+}
+.open-button:hover,
+.open-button:focus-visible,
 .envelope-link:hover,
 .envelope-link:focus-visible { color: #fff; }
+.play .open-button { opacity: 0; pointer-events: none; }
 .play .envelope-link {
   animation: reveal-link var(--time) both;
 }
