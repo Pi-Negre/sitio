@@ -364,6 +364,8 @@ body { background: #faf8f3; }
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232a2f23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .home-nav.scrolled .language-menu-toggle::after { border-color: currentColor; }
+.home-nav.scrolled .language-menu-toggle:hover,
+.home-nav.scrolled .language-menu-toggle:focus-visible { background: var(--paper); }
 .home-nav .home-brand {
     color: #fff;
     font-size: clamp(1.012rem, 1.76vw, 1.364rem);
@@ -804,20 +806,52 @@ body { font-size: .88rem; }
 }
 .explore-footer nav {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     justify-content: center;
-    gap: 8px 24px;
+    align-items: center;
+    gap: 10px;
 }
 .explore-footer a {
+    display: inline-block;
+    position: relative;
     color: var(--moss);
-    font-size: .84rem;
-    font-weight: 600;
-    text-decoration-color: transparent;
-    text-underline-offset: 4px;
-    transition: text-decoration-color .2s ease;
+    font-family: var(--font-display);
+    font-size: .94rem;
+    font-weight: 400;
+    font-style: italic;
+    text-decoration: none;
+}
+.explore-footer a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 2px;
+    background: var(--wheat);
+    transform: scaleX(0);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 600px) {
+    .explore-footer nav {
+        flex-direction: row;
+        gap: 28px;
+    }
+    .explore-footer nav a + a::before {
+        content: "|";
+        display: inline-block;
+        position: absolute;
+        left: -18px;
+        top: 0;
+        color: var(--muted);
+        font-style: normal;
+        text-decoration: none;
+    }
 }
 .explore-footer a:hover,
-.explore-footer a:focus-visible { text-decoration-color: currentColor; }
+.explore-footer a:focus-visible { color: var(--moss); }
+.explore-footer a:hover::after,
+.explore-footer a:focus-visible::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
-    .explore-footer a { transition: none; }
+    .explore-footer a::after { transition: none; }
 }
