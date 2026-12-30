@@ -1,4 +1,4 @@
-document.querySelectorAll(".home-nav .lang-switcher select#lang-select").forEach((select) => {
+document.querySelectorAll(".lang-switcher select#lang-select").forEach((select) => {
     const control = document.createElement("div");
     const toggle = document.createElement("button");
     const menu = document.createElement("div");

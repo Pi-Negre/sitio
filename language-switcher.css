@@ -1,8 +1,35 @@
 .lang-switcher {
+  --language-switcher-color: var(--ink, #14233a);
+  --language-switcher-border: rgba(20, 35, 58, .38);
+  --language-switcher-bg: rgba(255, 255, 255, .86);
+  --language-menu-bg: #fbf7ec;
+  --language-menu-text: var(--ink, #14233a);
+  --language-menu-hover: rgba(47, 74, 44, .1);
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 1000;
+}
+
+.home-nav:not(.subpage-nav) .lang-switcher,
+.band .lang-switcher,
+.hero .lang-switcher,
+.lang-switcher.on-dark {
+  --language-switcher-color: #fff;
+  --language-switcher-border: rgba(255, 255, 255, .75);
+  --language-switcher-bg: rgba(25, 30, 29, .24);
+  --language-menu-bg: rgba(39, 45, 41, .92);
+  --language-menu-text: #fff;
+  --language-menu-hover: rgba(255, 255, 255, .14);
+}
+
+.home-nav.subpage-nav .lang-switcher {
+  --language-switcher-color: var(--ink, #14233a);
+  --language-switcher-border: var(--line, #d9e1ea);
+  --language-switcher-bg: var(--paper, #fbfaf7);
+  --language-menu-bg: #fbf7ec;
+  --language-menu-text: var(--ink, #14233a);
+  --language-menu-hover: rgba(47, 74, 44, .1);
 }
 
 header.band .lang-switcher {
@@ -10,19 +37,19 @@ header.band .lang-switcher {
 }
 
 .lang-switcher select {
-  min-height: 36px;
-  padding: 8px 36px 8px 14px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 8px;
-  color: #fff;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  min-height: 39px;
+  padding: 6px 24px 6px 9px;
+  border: 1px solid var(--language-switcher-border);
+  border-radius: 5px;
+  color: var(--language-switcher-color);
+  background-color: var(--language-switcher-bg);
+  background-image: none;
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px;
   box-shadow: none;
   font: inherit;
-  font-size: .792rem;
+  font-size: .836rem;
   font-weight: 600;
   appearance: none;
   -webkit-appearance: none;
@@ -40,12 +67,80 @@ nav.navbar ~ .lang-switcher { top: 62px; }
 
 .lang-switcher select:hover,
 .lang-switcher select:focus-visible {
-  background-color: rgba(255, 255, 255, .14);
-  border-color: #fff;
-  color: #fff;
+  background-color: var(--language-switcher-bg);
+  border-color: var(--language-switcher-color);
+  color: var(--language-switcher-color);
 }
 
 .lang-switcher select:focus-visible {
   outline: 2px solid #2f4a2c;
   outline-offset: 2px;
 }
+
+.language-native-source { display: none !important; }
+.language-menu-control { position: relative; transform: none; }
+.language-menu-toggle {
+  display: flex;
+  min-width: 62px;
+  height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--language-switcher-border);
+  border-radius: 5px;
+  background: var(--language-switcher-bg);
+  color: var(--language-switcher-color);
+  font: 600 .836rem/1 var(--font-body, var(--font, 'Instrument Sans', sans-serif));
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.language-menu-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.language-menu-toggle:hover,
+.language-menu-toggle:focus-visible {
+  background: var(--language-switcher-bg);
+  border-color: var(--language-switcher-color);
+}
+.language-menu-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.language-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 140;
+  min-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--language-switcher-border);
+  border-radius: 5px;
+  background: var(--language-menu-bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(8px);
+}
+.language-menu[hidden] { display: none; }
+.language-menu button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--language-menu-text);
+  font: 600 .836rem/1.2 var(--font-body, var(--font, 'Instrument Sans', sans-serif));
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.language-menu button:hover,
+.language-menu button:focus-visible,
+.language-menu button[aria-current="true"] { background: var(--language-menu-hover); }
