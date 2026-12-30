@@ -6,6 +6,7 @@
             const status = document.getElementById("form-status");
             const carSeatsInput = form.querySelector('[name="posti_auto"]');
             const carSeatsField = carSeatsInput.closest(".car-seats-field");
+            const songInput = form.querySelector('[name="canzone"]');
             let language = localStorage.getItem("wedding-language") || localStorage.getItem("selectedLanguage") || "it";
             const messages = { sending: "form_sending", ok: "form_success", error: "form_error", config: "form_config" };
             let currentMessage = null, currentStatusClass = "";
@@ -22,6 +23,13 @@
             };
             document.addEventListener("languageChanged", event => { language = event.detail.language; renderStatus(); });
             const updateCarSeatsField = () => carSeatsField.classList.toggle("has-value", carSeatsInput.value !== "");
+            const resizeSongInput = () => {
+                songInput.style.height = "auto";
+                songInput.style.height = `${songInput.scrollHeight}px`;
+            };
+            songInput.addEventListener("input", resizeSongInput);
+            window.addEventListener("resize", resizeSongInput);
+            form.addEventListener("reset", () => requestAnimationFrame(resizeSongInput));
             carSeatsInput.addEventListener("input", updateCarSeatsField);
             form.addEventListener("reset", () => requestAnimationFrame(updateCarSeatsField));
 

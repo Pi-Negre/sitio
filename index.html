@@ -11,8 +11,8 @@
     <script src="js/language-menu.js" defer></script>
     <script src="js/reveal.js" defer></script>
     <!-- Bump the query version to refresh cached stylesheet changes. -->
-    <link rel="stylesheet" href="styles/site.css?v=25">
-    <link rel="stylesheet" href="language-switcher.css?v=2">
+    <link rel="stylesheet" href="styles/site.css?v=22">
+    <link rel="stylesheet" href="language-switcher.css?v=3">
     <script src="js/home.js" defer></script>
     <script src="js/navigation.js" defer></script>
 </head>
@@ -94,7 +94,7 @@
                 <option value="no" data-i18n="form_select_no">Purtroppo non potrò esserci</option>
             </select>
             <input type="number" name="numero_persone" min="1" max="20" step="1" data-i18n-placeholder="form_party_size" placeholder="Se non vieni da solo/a, quanti siete?">
-            <input type="text" name="canzone" maxlength="150" data-i18n-placeholder="form_song" placeholder="Scrivi qui una canzone da mettere nella nostra playlist!">
+            <textarea name="canzone" maxlength="150" rows="2" class="song-input" data-i18n-placeholder="form_song" placeholder="Scrivi qui una canzone da mettere nella nostra playlist!"></textarea>
             <div class="car-seats-field">
                 <label for="posti-auto" data-i18n="form_car_seats">Sei disponibile a portare qualcuno al ricevimento? Se sì, quanti posti hai in macchina?</label>
                 <input id="posti-auto" type="number" name="posti_auto" min="0" max="10" step="1">
