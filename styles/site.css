@@ -390,7 +390,7 @@ body { background: #faf8f3; }
 }
 .home-nav:not(.scrolled):not(.subpage-nav) .nav-wide a,
 .home-nav:not(.scrolled):not(.subpage-nav) .nav-links a {
-    text-shadow: 0 3px 12px rgba(0, 0, 0, .5);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .85), 0 4px 14px rgba(0, 0, 0, .55);
 }
 .home-nav .nav-wide a::after { background: #fff; }
 .home-nav .nav-wide .nav-rsvp {
@@ -560,7 +560,7 @@ body { background: #faf8f3; }
 .hero-content h1,
 .hero-content .date,
 .hero-content .location {
-    text-shadow: 0 3px 12px rgba(0, 0, 0, .5);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .85), 0 4px 14px rgba(0, 0, 0, .55);
 }
 .hero .btn {
     background: rgba(25, 30, 29, .28);
