@@ -177,7 +177,7 @@ body {
 
 #iban {
     display: inline-block;
-    margin-top: 8px;
+    margin-top: 4px;
     padding: 10px 14px;
     border: 1px solid #e5e5da;
     border-radius: 7px;
@@ -191,7 +191,7 @@ body {
 
 .copy-iban {
     display: block;
-    margin: -4px auto 15px;
+    margin: 8px auto 15px;
     background: #2f4a2c;
     color: white;
     border: none;
