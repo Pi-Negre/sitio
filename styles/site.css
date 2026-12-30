@@ -725,6 +725,7 @@ body { font-size: .88rem; }
     border-width: 4px;
 }
 .scroll-cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.scroll-cue.menu-open { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
 @keyframes scroll-cue-pulse {
     0%, 100% { transform: translateY(-4px) rotate(45deg); }
     50% { transform: translateY(2px) rotate(45deg); }
