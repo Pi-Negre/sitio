@@ -751,3 +751,39 @@ body { font-size: .88rem; }
     transform: translateY(0);
 }
 .js-enabled .card.reveal.visible:hover { transform: translateY(-5px); }
+
+.explore-footer {
+    padding: 34px 20px 84px;
+    text-align: center;
+}
+.alt-gifts-button-wrap {
+    padding: 0 20px 34px;
+    text-align: center;
+}
+.alt-gifts-button-wrap .btn { margin-top: 0; }
+.explore-footer h2 {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+}
+.explore-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+}
+.explore-footer a {
+    color: var(--moss);
+    font-size: .84rem;
+    font-weight: 600;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color .2s ease;
+}
+.explore-footer a:hover,
+.explore-footer a:focus-visible { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+    .explore-footer a { transition: none; }
+}
