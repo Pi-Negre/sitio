@@ -762,7 +762,7 @@ body { font-size: .88rem; }
     padding: 0 20px 50px;
     text-align: center;
 }
-.alt-gifts-button-wrap .btn { margin-top: 0; }
+.alt-gifts-button-wrap .btn { margin-top: 0; transform: translateY(-26px); }
 .explore-footer h2 {
     margin-bottom: 15px;
     color: var(--muted);
