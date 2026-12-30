@@ -538,7 +538,10 @@ body { background: #faf8f3; }
 @media (max-width: 760px) {
     .home-nav { padding: 9px 18px; gap: 10px; }
     .home-nav .nav-wide { display: none; }
-    .home-nav .mobile-nav { display: block; position: static; margin-left: auto; }
+    .home-nav .lang-switcher { order: 1; margin-left: auto; }
+    .home-nav .mobile-nav { display: block; position: static; order: 2; margin-left: 0; }
+    .home-nav .lang-switcher { transition: transform .25s ease; }
+    .home-nav:has(> .mobile-nav[open]) .lang-switcher { transform: translate(67px, -14px); }
     .home-nav .mobile-nav summary {
         display: flex;
         width: 48px;
@@ -683,9 +686,10 @@ body { background: #faf8f3; }
 @media (max-width: 420px) {
     .home-nav { padding: 7px 12px; gap: 8px; }
     .home-nav .home-brand { font-size: .88rem; }
-    .home-nav .mobile-nav { margin-left: 0; }
+    .home-nav .lang-switcher { margin-left: auto; }
+    .home-nav .mobile-nav { margin-left: -5px; }
+    .home-nav:has(> .mobile-nav[open]) .lang-switcher { transform: translate(39px, -14px); }
     .home-nav .mobile-nav summary { width: 46px; min-width: 46px; height: 46px; }
-    .home-nav .lang-switcher { margin-left: 0; }
     .home-nav .lang-switcher select { max-width: 92px; }
     .home-nav .nav-links { width: min(21.25rem, 90vw); }
     .hero-content h1 { font-size: clamp(1.7424rem, 8.712vw, 2.376rem); }
