@@ -3,6 +3,25 @@
     if (!cue) return;
     const hero = document.querySelector(".hero");
 
+    cue.addEventListener("click", () => {
+        const start = window.scrollY;
+        const distance = 300;
+        const duration = 1500;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.scrollTo(0, start + distance);
+            return;
+        }
+
+        const startedAt = performance.now();
+        const animate = (now) => {
+            const progress = Math.min((now - startedAt) / duration, 1);
+            window.scrollTo(0, start + distance * progress);
+            if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+    });
+
     const update = () => {
         const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
         cue.classList.toggle("is-hidden", atBottom);
