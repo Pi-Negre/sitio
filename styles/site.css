@@ -680,6 +680,46 @@ body { background: #faf8f3; }
 
 body { font-size: .88rem; }
 
+.scroll-cue {
+    position: fixed;
+    z-index: 80;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--moss);
+    transform: translateX(-50%);
+    transition: opacity .25s ease, visibility .25s ease;
+}
+.scroll-cue span {
+    width: 16px;
+    height: 16px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-4px) rotate(45deg);
+    animation: scroll-cue-pulse 1.25s ease-in-out infinite;
+}
+.scroll-cue.on-hero { color: #fff; }
+.scroll-cue.on-hero span {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    border-width: 4px;
+}
+.scroll-cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes scroll-cue-pulse {
+    0%, 100% { transform: translateY(-4px) rotate(45deg); }
+    50% { transform: translateY(2px) rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-cue, .scroll-cue span { transition: none; animation: none; }
+}
+
 .js-enabled .reveal {
     opacity: 0;
     transform: translateY(18px);
